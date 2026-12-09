@@ -28,7 +28,7 @@ The analysis evolved through several model formulations as issues with overdispe
 ## Model development summary
 
 | Model | Purpose | Outcome | Decision |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | M1 | Phase-based GLMM | Unstable estimates for 5 ppt due to complete absence of post-recovery polyps | Modified |
 | M2 | Account for initial abundance | Same estimation problem remained | Modified |
 | M3 | Piecewise slopes | Improved fit and reduced instability | Extended |
@@ -99,6 +99,15 @@ polyp_data <- polyp_data %>%
 polyp_data <- polyp_data %>% 
   filter(Day > 1) %>% 
   droplevels()
+
+# change the order of the treatment category so that the Control is the reference treatment
+polyp_data <- polyp_data %>%
+  mutate(
+    salinity_level = relevel(
+      salinity_level,
+      ref = "Control"
+    )
+  )
 ```
 
 # Data Exploration
@@ -340,7 +349,7 @@ This model worked slightly better than the previous, but the 5ppt values are sti
 
 ------------------------------------------------------------------------
 
-# Model 5: Addressing Complete Separation
+# Model 5: Addressing instability of model 4
 
 ## Rationale
 

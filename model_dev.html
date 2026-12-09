@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Davina Gifford">
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>Longitudinal Analysis of Polyp Abundance</title>
 <style>
@@ -152,7 +152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#conclusion-3" id="toc-conclusion-3" class="nav-link" data-scroll-target="#conclusion-3"><span class="header-section-number">9.2.2</span> Conclusion</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#model-5-addressing-complete-separation" id="toc-model-5-addressing-complete-separation" class="nav-link" data-scroll-target="#model-5-addressing-complete-separation"><span class="header-section-number">10</span> Model 5: Addressing Complete Separation</a>
+  <li><a href="#model-5-addressing-instability-of-model-4" id="toc-model-5-addressing-instability-of-model-4" class="nav-link" data-scroll-target="#model-5-addressing-instability-of-model-4"><span class="header-section-number">10</span> Model 5: Addressing instability of model 4</a>
   <ul class="collapse">
   <li><a href="#rationale" id="toc-rationale" class="nav-link" data-scroll-target="#rationale"><span class="header-section-number">10.1</span> Rationale</a>
   <ul class="collapse">
@@ -255,7 +255,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 26, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -394,7 +394,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"># remove the baseline data for analysis</span></span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>polyp_data <span class="ot">&lt;-</span> polyp_data <span class="sc">%&gt;%</span> </span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Day <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">droplevels</span>()</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"># change the order of the treatment category so that the Control is the reference treatment</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>polyp_data <span class="ot">&lt;-</span> polyp_data <span class="sc">%&gt;%</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">salinity_level =</span> <span class="fu">relevel</span>(</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>      salinity_level,</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>      <span class="at">ref =</span> <span class="st">"Control"</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
@@ -416,11 +425,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code># A tibble: 6 × 5
   salinity_level       Mean Variance Zeros Observations
   &lt;fct&gt;               &lt;dbl&gt;    &lt;dbl&gt; &lt;int&gt;        &lt;int&gt;
-1 10 ppt              4.71     65.6     15           45
-2 15 ppt              7.64     34.1      9           45
-3 20 ppt             15.4     129.       0           45
-4 5 ppt               0.644     3.14    37           45
-5 Control            13.9      67.9      0           45
+1 Control            13.9      67.9      0           45
+2 10 ppt              4.71     65.6     15           45
+3 15 ppt              7.64     34.1      9           45
+4 20 ppt             15.4     129.       0           45
+5 5 ppt               0.644     3.14    37           45
 6 Procedural control 26.2     223.       0           45</code></pre>
 </div>
 </div>
@@ -527,44 +536,44 @@ Conditional model:
 Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
-                                                     Estimate Std. Error
-(Intercept)                                            1.7115     0.4031
-salinity_level15 ppt                                  -0.3597     0.5758
-salinity_level20 ppt                                   0.6444     0.5640
-salinity_level5 ppt                                   -1.6574     0.6042
-salinity_levelControl                                  0.7742     0.5636
-salinity_levelProcedural control                       1.4027     0.5620
-phasePost-Recovery                                    -1.0745     0.1729
-phaseRecovery                                         -2.6150     0.4157
-salinity_level15 ppt:phasePost-Recovery                1.4286     0.2114
-salinity_level20 ppt:phasePost-Recovery                1.3288     0.1932
-salinity_level5 ppt:phasePost-Recovery               -18.1238  3219.1776
-salinity_levelControl:phasePost-Recovery               1.1057     0.1956
-salinity_levelProcedural control:phasePost-Recovery    1.0394     0.1857
-salinity_level15 ppt:phaseRecovery                     2.7234     0.4406
-salinity_level20 ppt:phaseRecovery                     2.7384     0.4276
-salinity_level5 ppt:phaseRecovery                     -0.0241     1.0993
-salinity_levelControl:phaseRecovery                    2.6437     0.4284
-salinity_levelProcedural control:phaseRecovery         2.6781     0.4222
+                                                      Estimate Std. Error
+(Intercept)                                            2.48570    0.39401
+salinity_level10 ppt                                  -0.77418    0.56364
+salinity_level15 ppt                                  -1.13389    0.57067
+salinity_level20 ppt                                  -0.12977    0.55765
+salinity_level5 ppt                                   -2.43155    0.59912
+salinity_levelProcedural control                       0.62852    0.55551
+phasePost-Recovery                                     0.03114    0.09147
+phaseRecovery                                          0.02878    0.10364
+salinity_level10 ppt:phasePost-Recovery               -1.10565    0.19564
+salinity_level15 ppt:phasePost-Recovery                0.32299    0.15213
+salinity_level20 ppt:phasePost-Recovery                0.22314    0.12566
+salinity_level5 ppt:phasePost-Recovery               -19.25636 3262.83119
+salinity_levelProcedural control:phasePost-Recovery   -0.06623    0.11370
+salinity_level10 ppt:phaseRecovery                    -2.64374    0.42838
+salinity_level15 ppt:phaseRecovery                     0.07963    0.17909
+salinity_level20 ppt:phaseRecovery                     0.09467    0.14437
+salinity_level5 ppt:phaseRecovery                     -2.66784    1.02296
+salinity_levelProcedural control:phaseRecovery         0.03432    0.12749
                                                     z value Pr(&gt;|z|)    
-(Intercept)                                           4.246 2.18e-05 ***
-salinity_level15 ppt                                 -0.625  0.53217    
-salinity_level20 ppt                                  1.142  0.25325    
-salinity_level5 ppt                                  -2.743  0.00608 ** 
-salinity_levelControl                                 1.374  0.16958    
-salinity_levelProcedural control                      2.496  0.01256 *  
-phasePost-Recovery                                   -6.213 5.19e-10 ***
-phaseRecovery                                        -6.291 3.15e-10 ***
-salinity_level15 ppt:phasePost-Recovery               6.758 1.39e-11 ***
-salinity_level20 ppt:phasePost-Recovery               6.877 6.09e-12 ***
-salinity_level5 ppt:phasePost-Recovery               -0.006  0.99551    
-salinity_levelControl:phasePost-Recovery              5.652 1.59e-08 ***
-salinity_levelProcedural control:phasePost-Recovery   5.599 2.16e-08 ***
-salinity_level15 ppt:phaseRecovery                    6.182 6.35e-10 ***
-salinity_level20 ppt:phaseRecovery                    6.404 1.52e-10 ***
-salinity_level5 ppt:phaseRecovery                    -0.022  0.98251    
-salinity_levelControl:phaseRecovery                   6.172 6.76e-10 ***
-salinity_levelProcedural control:phaseRecovery        6.343 2.26e-10 ***
+(Intercept)                                           6.309 2.81e-10 ***
+salinity_level10 ppt                                 -1.374  0.16958    
+salinity_level15 ppt                                 -1.987  0.04693 *  
+salinity_level20 ppt                                 -0.233  0.81599    
+salinity_level5 ppt                                  -4.059 4.94e-05 ***
+salinity_levelProcedural control                      1.131  0.25788    
+phasePost-Recovery                                    0.340  0.73352    
+phaseRecovery                                         0.278  0.78126    
+salinity_level10 ppt:phasePost-Recovery              -5.652 1.59e-08 ***
+salinity_level15 ppt:phasePost-Recovery               2.123  0.03374 *  
+salinity_level20 ppt:phasePost-Recovery               1.776  0.07576 .  
+salinity_level5 ppt:phasePost-Recovery               -0.006  0.99529    
+salinity_levelProcedural control:phasePost-Recovery  -0.583  0.56022    
+salinity_level10 ppt:phaseRecovery                   -6.172 6.76e-10 ***
+salinity_level15 ppt:phaseRecovery                    0.445  0.65659    
+salinity_level20 ppt:phaseRecovery                    0.656  0.51201    
+salinity_level5 ppt:phaseRecovery                    -2.608  0.00911 ** 
+salinity_levelProcedural control:phaseRecovery        0.269  0.78777    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -633,46 +642,46 @@ Conditional model:
 Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
-                                                     Estimate Std. Error
-(Intercept)                                           -0.4146     0.6964
-salinity_level15 ppt                                   0.1619     0.4834
-salinity_level20 ppt                                   0.8113     0.4560
-salinity_level5 ppt                                   -1.7647     0.5010
-salinity_levelControl                                  1.1735     0.4683
-salinity_levelProcedural control                       0.9849     0.4636
-phasePost-Recovery                                    -1.0745     0.1729
-phaseRecovery                                         -2.6150     0.4157
-log(initial_polyps)                                    0.8593     0.2454
-salinity_level15 ppt:phasePost-Recovery                1.4286     0.2114
-salinity_level20 ppt:phasePost-Recovery                1.3288     0.1932
-salinity_level5 ppt:phasePost-Recovery               -18.3689  3638.9654
-salinity_levelControl:phasePost-Recovery               1.1057     0.1956
-salinity_levelProcedural control:phasePost-Recovery    1.0394     0.1857
-salinity_level15 ppt:phaseRecovery                     2.7234     0.4406
-salinity_level20 ppt:phaseRecovery                     2.7384     0.4276
-salinity_level5 ppt:phaseRecovery                     -0.0241     1.0993
-salinity_levelControl:phaseRecovery                    2.6437     0.4284
-salinity_levelProcedural control:phaseRecovery         2.6781     0.4222
+                                                      Estimate Std. Error
+(Intercept)                                            0.75884    0.58512
+salinity_level10 ppt                                  -1.17345    0.46832
+salinity_level15 ppt                                  -1.01159    0.45729
+salinity_level20 ppt                                  -0.36213    0.44954
+salinity_level5 ppt                                   -2.93815    0.51921
+salinity_levelProcedural control                      -0.18850    0.49958
+phasePost-Recovery                                     0.03114    0.09147
+phaseRecovery                                          0.02878    0.10364
+log(initial_polyps)                                    0.85928    0.24543
+salinity_level10 ppt:phasePost-Recovery               -1.10565    0.19564
+salinity_level15 ppt:phasePost-Recovery                0.32299    0.15213
+salinity_level20 ppt:phasePost-Recovery                0.22314    0.12566
+salinity_level5 ppt:phasePost-Recovery               -19.79324 4267.52797
+salinity_levelProcedural control:phasePost-Recovery   -0.06623    0.11370
+salinity_level10 ppt:phaseRecovery                    -2.64374    0.42838
+salinity_level15 ppt:phaseRecovery                     0.07963    0.17909
+salinity_level20 ppt:phaseRecovery                     0.09467    0.14437
+salinity_level5 ppt:phaseRecovery                     -2.66784    1.02296
+salinity_levelProcedural control:phaseRecovery         0.03432    0.12749
                                                     z value Pr(&gt;|z|)    
-(Intercept)                                          -0.595 0.551618    
-salinity_level15 ppt                                  0.335 0.737728    
-salinity_level20 ppt                                  1.779 0.075186 .  
-salinity_level5 ppt                                  -3.522 0.000428 ***
-salinity_levelControl                                 2.506 0.012222 *  
-salinity_levelProcedural control                      2.125 0.033623 *  
-phasePost-Recovery                                   -6.213 5.19e-10 ***
-phaseRecovery                                        -6.291 3.15e-10 ***
+(Intercept)                                           1.297 0.194666    
+salinity_level10 ppt                                 -2.506 0.012222 *  
+salinity_level15 ppt                                 -2.212 0.026956 *  
+salinity_level20 ppt                                 -0.806 0.420490    
+salinity_level5 ppt                                  -5.659 1.52e-08 ***
+salinity_levelProcedural control                     -0.377 0.705932    
+phasePost-Recovery                                    0.340 0.733521    
+phaseRecovery                                         0.278 0.781262    
 log(initial_polyps)                                   3.501 0.000463 ***
-salinity_level15 ppt:phasePost-Recovery               6.758 1.39e-11 ***
-salinity_level20 ppt:phasePost-Recovery               6.877 6.09e-12 ***
-salinity_level5 ppt:phasePost-Recovery               -0.005 0.995972    
-salinity_levelControl:phasePost-Recovery              5.652 1.59e-08 ***
-salinity_levelProcedural control:phasePost-Recovery   5.599 2.16e-08 ***
-salinity_level15 ppt:phaseRecovery                    6.182 6.35e-10 ***
-salinity_level20 ppt:phaseRecovery                    6.404 1.52e-10 ***
-salinity_level5 ppt:phaseRecovery                    -0.022 0.982511    
-salinity_levelControl:phaseRecovery                   6.172 6.76e-10 ***
-salinity_levelProcedural control:phaseRecovery        6.343 2.26e-10 ***
+salinity_level10 ppt:phasePost-Recovery              -5.652 1.59e-08 ***
+salinity_level15 ppt:phasePost-Recovery               2.123 0.033744 *  
+salinity_level20 ppt:phasePost-Recovery               1.776 0.075765 .  
+salinity_level5 ppt:phasePost-Recovery               -0.005 0.996299    
+salinity_levelProcedural control:phasePost-Recovery  -0.583 0.560224    
+salinity_level10 ppt:phaseRecovery                   -6.172 6.76e-10 ***
+salinity_level15 ppt:phaseRecovery                    0.445 0.656585    
+salinity_level20 ppt:phaseRecovery                    0.656 0.512013    
+salinity_level5 ppt:phaseRecovery                    -2.608 0.009109 ** 
+salinity_levelProcedural control:phaseRecovery        0.269 0.787773    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -768,22 +777,38 @@ Conditional model:
 Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
-                                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                             1.94458    0.71760   2.710 0.006731 ** 
-salinity_level15 ppt                   -2.54594    0.56521  -4.504 6.66e-06 ***
-salinity_level20 ppt                   -1.80209    0.51362  -3.509 0.000451 ***
-salinity_level5 ppt                     0.35191    0.81711   0.431 0.666701    
-salinity_levelControl                  -1.39741    0.52584  -2.657 0.007873 ** 
-salinity_levelProcedural control       -1.57321    0.50894  -3.091 0.001994 ** 
-t_exp                                  -0.76902    0.05613 -13.702  &lt; 2e-16 ***
-t_rec                                  -0.01941    0.01947  -0.997 0.318734    
-t_post                                  0.03083    0.01712   1.801 0.071765 .  
-log(initial_polyps)                     0.85928    0.24543   3.501 0.000463 ***
-salinity_level15 ppt:t_exp              0.88376    0.07832  11.284  &lt; 2e-16 ***
-salinity_level20 ppt:t_exp              0.85435    0.06719  12.715  &lt; 2e-16 ***
-salinity_level5 ppt:t_exp              -0.87861    0.27537  -3.191 0.001420 ** 
-salinity_levelControl:t_exp             0.82164    0.06779  12.121  &lt; 2e-16 ***
-salinity_levelProcedural control:t_exp  0.81558    0.06218  13.116  &lt; 2e-16 ***
+                                        Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)                             0.547176   0.609427   0.898 0.369264
+salinity_level10 ppt                    1.397403   0.525841   2.657 0.007873
+salinity_level15 ppt                   -1.148530   0.541319  -2.122 0.033861
+salinity_level20 ppt                   -0.404685   0.506060  -0.800 0.423897
+salinity_level5 ppt                     1.749322   0.827634   2.114 0.034546
+salinity_levelProcedural control       -0.175805   0.540189  -0.325 0.744841
+t_exp                                   0.052626   0.041614   1.265 0.206006
+t_rec                                  -0.019413   0.019470  -0.997 0.318742
+t_post                                  0.030828   0.017121   1.801 0.071765
+log(initial_polyps)                     0.859277   0.245429   3.501 0.000463
+salinity_level10 ppt:t_exp             -0.821645   0.067788 -12.121  &lt; 2e-16
+salinity_level15 ppt:t_exp              0.062114   0.067979   0.914 0.360863
+salinity_level20 ppt:t_exp              0.032702   0.054800   0.597 0.550678
+salinity_level5 ppt:t_exp              -1.700251   0.272703  -6.235 4.52e-10
+salinity_levelProcedural control:t_exp -0.006068   0.048541  -0.125 0.900511
+                                          
+(Intercept)                               
+salinity_level10 ppt                   ** 
+salinity_level15 ppt                   *  
+salinity_level20 ppt                      
+salinity_level5 ppt                    *  
+salinity_levelProcedural control          
+t_exp                                     
+t_rec                                     
+t_post                                 .  
+log(initial_polyps)                    ***
+salinity_level10 ppt:t_exp             ***
+salinity_level15 ppt:t_exp                
+salinity_level20 ppt:t_exp                
+salinity_level5 ppt:t_exp              ***
+salinity_levelProcedural control:t_exp    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -857,57 +882,57 @@ Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
                                           Estimate Std. Error z value Pr(&gt;|z|)
-(Intercept)                                2.06686    0.73221   2.823 0.004761
-salinity_level15 ppt                      -2.53370    0.59465  -4.261 2.04e-05
-salinity_level20 ppt                      -1.79176    0.53973  -3.320 0.000901
-salinity_level5 ppt                        0.09868    0.93783   0.105 0.916198
-salinity_levelControl                     -1.57173    0.55189  -2.848 0.004401
-salinity_levelProcedural control          -1.78517    0.53296  -3.350 0.000809
-t_exp                                     -0.82174    0.08468  -9.705  &lt; 2e-16
-t_rec                                     -0.42465    0.14527  -2.923 0.003464
-t_post                                     0.59580    0.11396   5.228 1.71e-07
-log(initial_polyps)                        0.85928    0.24543   3.501 0.000463
-salinity_level15 ppt:t_exp                 0.88699    0.10980   8.078 6.57e-16
-salinity_level20 ppt:t_exp                 0.85797    0.09742   8.807  &lt; 2e-16
-salinity_level5 ppt:t_exp                 -0.76464    0.34749  -2.200 0.027773
-salinity_levelControl:t_exp                0.89363    0.09787   9.131  &lt; 2e-16
-salinity_levelProcedural control:t_exp     0.90149    0.09184   9.816  &lt; 2e-16
-salinity_level15 ppt:t_rec                 0.39626    0.15630   2.535 0.011235
-salinity_level20 ppt:t_rec                 0.45699    0.15058   3.035 0.002407
-salinity_level5 ppt:t_rec                  0.74367    0.94571   0.786 0.431656
-salinity_levelControl:t_rec                0.40693    0.15122   2.691 0.007125
-salinity_levelProcedural control:t_rec     0.40287    0.14846   2.714 0.006656
-salinity_level15 ppt:t_post               -0.48175    0.12339  -3.904 9.45e-05
-salinity_level20 ppt:t_post               -0.57335    0.11896  -4.820 1.44e-06
-salinity_level5 ppt:t_post               -16.69726 3764.20692  -0.004 0.996461
-salinity_levelControl:t_post              -0.59908    0.12012  -4.987 6.13e-07
-salinity_levelProcedural control:t_post   -0.61633    0.11740  -5.250 1.52e-07
+(Intercept)                              4.951e-01  6.136e-01   0.807 0.419700
+salinity_level10 ppt                     1.572e+00  5.519e-01   2.848 0.004401
+salinity_level15 ppt                    -9.620e-01  5.586e-01  -1.722 0.085068
+salinity_level20 ppt                    -2.200e-01  5.182e-01  -0.425 0.671100
+salinity_level5 ppt                      1.670e+00  9.387e-01   1.780 0.075152
+salinity_levelProcedural control        -2.134e-01  5.493e-01  -0.389 0.697577
+t_exp                                    7.189e-02  4.908e-02   1.465 0.142967
+t_rec                                   -1.773e-02  4.201e-02  -0.422 0.673099
+t_post                                  -3.277e-03  3.797e-02  -0.086 0.931226
+log(initial_polyps)                      8.593e-01  2.454e-01   3.501 0.000463
+salinity_level10 ppt:t_exp              -8.936e-01  9.787e-02  -9.131  &lt; 2e-16
+salinity_level15 ppt:t_exp              -6.643e-03  8.541e-02  -0.078 0.938004
+salinity_level20 ppt:t_exp              -3.566e-02  6.877e-02  -0.519 0.604081
+salinity_level5 ppt:t_exp               -1.658e+00  3.406e-01  -4.869 1.12e-06
+salinity_levelProcedural control:t_exp   7.858e-03  6.061e-02   0.130 0.896840
+salinity_level10 ppt:t_rec              -4.069e-01  1.512e-01  -2.691 0.007125
+salinity_level15 ppt:t_rec              -1.067e-02  7.135e-02  -0.150 0.881137
+salinity_level20 ppt:t_rec               5.006e-02  5.777e-02   0.867 0.386203
+salinity_level5 ppt:t_rec                3.367e-01  9.354e-01   0.360 0.718858
+salinity_levelProcedural control:t_rec  -4.056e-03  5.200e-02  -0.078 0.937833
+salinity_level10 ppt:t_post              5.991e-01  1.201e-01   4.987 6.13e-07
+salinity_level15 ppt:t_post              1.173e-01  6.066e-02   1.934 0.053063
+salinity_level20 ppt:t_post              2.574e-02  5.104e-02   0.504 0.614138
+salinity_level5 ppt:t_post              -1.640e+01  4.370e+03  -0.004 0.997006
+salinity_levelProcedural control:t_post -1.725e-02  4.729e-02  -0.365 0.715260
                                            
-(Intercept)                             ** 
-salinity_level15 ppt                    ***
-salinity_level20 ppt                    ***
-salinity_level5 ppt                        
-salinity_levelControl                   ** 
-salinity_levelProcedural control        ***
-t_exp                                   ***
-t_rec                                   ** 
-t_post                                  ***
+(Intercept)                                
+salinity_level10 ppt                    ** 
+salinity_level15 ppt                    .  
+salinity_level20 ppt                       
+salinity_level5 ppt                     .  
+salinity_levelProcedural control           
+t_exp                                      
+t_rec                                      
+t_post                                     
 log(initial_polyps)                     ***
-salinity_level15 ppt:t_exp              ***
-salinity_level20 ppt:t_exp              ***
-salinity_level5 ppt:t_exp               *  
-salinity_levelControl:t_exp             ***
-salinity_levelProcedural control:t_exp  ***
-salinity_level15 ppt:t_rec              *  
-salinity_level20 ppt:t_rec              ** 
+salinity_level10 ppt:t_exp              ***
+salinity_level15 ppt:t_exp                 
+salinity_level20 ppt:t_exp                 
+salinity_level5 ppt:t_exp               ***
+salinity_levelProcedural control:t_exp     
+salinity_level10 ppt:t_rec              ** 
+salinity_level15 ppt:t_rec                 
+salinity_level20 ppt:t_rec                 
 salinity_level5 ppt:t_rec                  
-salinity_levelControl:t_rec             ** 
-salinity_levelProcedural control:t_rec  ** 
-salinity_level15 ppt:t_post             ***
-salinity_level20 ppt:t_post             ***
+salinity_levelProcedural control:t_rec     
+salinity_level10 ppt:t_post             ***
+salinity_level15 ppt:t_post             .  
+salinity_level20 ppt:t_post                
 salinity_level5 ppt:t_post                 
-salinity_levelControl:t_post            ***
-salinity_levelProcedural control:t_post ***
+salinity_levelProcedural control:t_post    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -929,8 +954,8 @@ SE = 3764.21</code></pre>
 </section>
 </section>
 </section>
-<section id="model-5-addressing-complete-separation" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Model 5: Addressing Complete Separation</h1>
+<section id="model-5-addressing-instability-of-model-4" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Model 5: Addressing instability of model 4</h1>
 <section id="rationale" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="rationale"><span class="header-section-number">10.1</span> Rationale</h2>
 <p>The instability in Model 4 was caused entirely by the 5 ppt treatment during post-recovery.</p>
@@ -990,55 +1015,55 @@ Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
                                         Estimate Std. Error z value Pr(&gt;|z|)
-(Intercept)                             2.066875   0.732206   2.823 0.004761
-salinity_level15 ppt                   -2.533688   0.594646  -4.261 2.04e-05
-salinity_level20 ppt                   -1.791743   0.539733  -3.320 0.000901
-salinity_level5 ppt                    -0.041114   0.908523  -0.045 0.963905
-salinity_levelControl                  -1.571723   0.551887  -2.848 0.004401
-salinity_levelProcedural control       -1.785192   0.532959  -3.350 0.000809
-t_exp                                  -0.821742   0.084676  -9.705  &lt; 2e-16
-t_rec                                  -0.424658   0.145268  -2.923 0.003464
-post_10                                 0.595806   0.113964   5.228 1.71e-07
-post_15                                 0.114053   0.047298   2.411 0.015893
-post_20                                 0.022457   0.034110   0.658 0.510310
-post_control                           -0.003277   0.037972  -0.086 0.931221
-post_procedural                        -0.020529   0.028189  -0.728 0.466453
-log(initial_polyps)                     0.859272   0.245429   3.501 0.000463
-salinity_level15 ppt:t_exp              0.886986   0.109800   8.078 6.57e-16
-salinity_level20 ppt:t_exp              0.857970   0.097421   8.807  &lt; 2e-16
-salinity_level5 ppt:t_exp              -0.699559   0.328640  -2.129 0.033284
-salinity_levelControl:t_exp             0.893629   0.097870   9.131  &lt; 2e-16
-salinity_levelProcedural control:t_exp  0.901489   0.091841   9.816  &lt; 2e-16
-salinity_level15 ppt:t_rec              0.396264   0.156297   2.535 0.011234
-salinity_level20 ppt:t_rec              0.456992   0.150583   3.035 0.002407
-salinity_level5 ppt:t_rec               0.047929   0.654229   0.073 0.941599
-salinity_levelControl:t_rec             0.406932   0.151222   2.691 0.007125
-salinity_levelProcedural control:t_rec  0.402876   0.148464   2.714 0.006655
+(Intercept)                             0.495111   0.613591   0.807 0.419720
+salinity_level10 ppt                    1.571715   0.551886   2.848 0.004401
+salinity_level15 ppt                   -0.962019   0.558636  -1.722 0.085054
+salinity_level20 ppt                   -0.220021   0.518154  -0.425 0.671110
+salinity_level5 ppt                     1.530599   0.909384   1.683 0.092353
+salinity_levelProcedural control       -0.213436   0.549271  -0.389 0.697587
+t_exp                                   0.071886   0.049076   1.465 0.142978
+t_rec                                  -0.017727   0.042015  -0.422 0.673087
+post_10                                 0.595805   0.113964   5.228 1.71e-07
+post_15                                 0.114055   0.047298   2.411 0.015892
+post_20                                 0.022458   0.034110   0.658 0.510290
+post_control                           -0.003276   0.037972  -0.086 0.931258
+post_procedural                        -0.020528   0.028189  -0.728 0.466465
+log(initial_polyps)                     0.859285   0.245429   3.501 0.000463
+salinity_level10 ppt:t_exp             -0.893629   0.097870  -9.131  &lt; 2e-16
+salinity_level15 ppt:t_exp             -0.006637   0.085408  -0.078 0.938062
+salinity_level20 ppt:t_exp             -0.035659   0.068770  -0.519 0.604093
+salinity_level5 ppt:t_exp              -1.593169   0.321310  -4.958 7.11e-07
+salinity_levelProcedural control:t_exp  0.007859   0.060608   0.130 0.896824
+salinity_level10 ppt:t_rec             -0.406928   0.151222  -2.691 0.007125
+salinity_level15 ppt:t_rec             -0.010671   0.071352  -0.150 0.881116
+salinity_level20 ppt:t_rec              0.050060   0.057770   0.867 0.386203
+salinity_level5 ppt:t_rec              -0.359010   0.639270  -0.562 0.574393
+salinity_levelProcedural control:t_rec -0.004054   0.052000  -0.078 0.937853
                                           
-(Intercept)                            ** 
-salinity_level15 ppt                   ***
-salinity_level20 ppt                   ***
-salinity_level5 ppt                       
-salinity_levelControl                  ** 
-salinity_levelProcedural control       ***
-t_exp                                  ***
-t_rec                                  ** 
+(Intercept)                               
+salinity_level10 ppt                   ** 
+salinity_level15 ppt                   .  
+salinity_level20 ppt                      
+salinity_level5 ppt                    .  
+salinity_levelProcedural control          
+t_exp                                     
+t_rec                                     
 post_10                                ***
 post_15                                *  
 post_20                                   
 post_control                              
 post_procedural                           
 log(initial_polyps)                    ***
-salinity_level15 ppt:t_exp             ***
-salinity_level20 ppt:t_exp             ***
-salinity_level5 ppt:t_exp              *  
-salinity_levelControl:t_exp            ***
-salinity_levelProcedural control:t_exp ***
-salinity_level15 ppt:t_rec             *  
-salinity_level20 ppt:t_rec             ** 
+salinity_level10 ppt:t_exp             ***
+salinity_level15 ppt:t_exp                
+salinity_level20 ppt:t_exp                
+salinity_level5 ppt:t_exp              ***
+salinity_levelProcedural control:t_exp    
+salinity_level10 ppt:t_rec             ** 
+salinity_level15 ppt:t_rec                
+salinity_level20 ppt:t_rec                
 salinity_level5 ppt:t_rec                 
-salinity_levelControl:t_rec            ** 
-salinity_levelProcedural control:t_rec ** 
+salinity_levelProcedural control:t_rec    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -1095,7 +1120,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
     simulated
 
 data:  simulationOutput
-dispersion = 0.88655, p-value = 0.274
+dispersion = 0.88661, p-value = 0.274
 alternative hypothesis: two.sided</code></pre>
 </div>
 </div>
@@ -1209,6 +1234,15 @@ alternative hypothesis: two-sided</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>$uniformity
 $uniformity$details
+catPred: Control
+
+    Exact one-sample Kolmogorov-Smirnov test
+
+data:  dd[x, ]
+D = 0.12421, p-value = 0.4549
+alternative hypothesis: two-sided
+
+------------------------------------------------------------ 
 catPred: 10 ppt
 
     Exact one-sample Kolmogorov-Smirnov test
@@ -1245,15 +1279,6 @@ D = 0.12073, p-value = 0.4908
 alternative hypothesis: two-sided
 
 ------------------------------------------------------------ 
-catPred: Control
-
-    Exact one-sample Kolmogorov-Smirnov test
-
-data:  dd[x, ]
-D = 0.12421, p-value = 0.4549
-alternative hypothesis: two-sided
-
------------------------------------------------------------- 
 catPred: Procedural control
 
     Exact one-sample Kolmogorov-Smirnov test
@@ -1264,16 +1289,16 @@ alternative hypothesis: two-sided
 
 
 $uniformity$p.value
-[1] 0.69125622 0.37834169 0.02512896 0.49076545 0.45485725 0.91797502
+[1] 0.45485725 0.69125622 0.37834169 0.02512896 0.49076545 0.91797502
 
 $uniformity$p.value.cor
-[1] 1.0000000 1.0000000 0.1507738 1.0000000 1.0000000 1.0000000
+[1] 1.0000000 1.0000000 1.0000000 0.1507738 1.0000000 1.0000000
 
 
 $homogeneity
 Levene's Test for Homogeneity of Variance (center = median)
        Df F value   Pr(&gt;F)   
-group   5  3.7995 0.002434 **
+group   5   3.797 0.002446 **
       264                    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
@@ -1337,7 +1362,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb39-32"><a href="#cb39-32" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(acf_pvalues)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-0.0001422 0.2188826 0.3782730 0.4546360 0.6694392 0.9964821 </code></pre>
+0.0001422 0.2191943 0.3782730 0.4546834 0.6690394 0.9964821 </code></pre>
 </div>
 </div>
 <p>The median is 0.378 showing that there is no autocorrelation. however the min is 0.0001 indicating there is some autocorrelation happening.</p>
@@ -1383,31 +1408,31 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>           replicate_id      p_value  adjusted_p
 1  Procedural control.2 0.0001422266 0.004266797
-2              15 ppt.2 0.0607132262 0.723318498
+2              15 ppt.2 0.0610559293 0.723318498
 3              20 ppt.3 0.0725723623 0.723318498
 4             Control.4 0.1222171264 0.723318498
-5  Procedural control.3 0.1378185693 0.723318498
+5  Procedural control.3 0.1377962078 0.723318498
 6              15 ppt.4 0.1810139762 0.723318498
 7              15 ppt.5 0.1974292728 0.723318498
 8              20 ppt.2 0.2028738483 0.723318498
-9  Procedural control.1 0.2669089002 0.723318498
+9  Procedural control.1 0.2681554613 0.723318498
 10            Control.2 0.3016385572 0.723318498
 11             15 ppt.1 0.3022784613 0.723318498
-12            Control.3 0.3114727479 0.723318498
+12            Control.3 0.3114772629 0.723318498
 13              5 ppt.4 0.3412260028 0.723318498
-14 Procedural control.4 0.3566708420 0.723318498
+14 Procedural control.4 0.3564708553 0.723318498
 15             20 ppt.4 0.3707761185 0.723318498
 16             15 ppt.3 0.3857698654 0.723318498
 17             20 ppt.1 0.4624278065 0.816049070
-18              5 ppt.2 0.5832607070 0.882367827
-19             10 ppt.1 0.5840669964 0.882367827
-20             20 ppt.5 0.5900630184 0.882367827
-21              5 ppt.1 0.6182907240 0.882367827
-22             10 ppt.5 0.6483109657 0.882367827
-23              5 ppt.3 0.6764820005 0.882367827
+18              5 ppt.2 0.5832607070 0.881672387
+19             10 ppt.1 0.5840669964 0.881672387
+20             20 ppt.5 0.5900630184 0.881672387
+21              5 ppt.1 0.6182907240 0.881672387
+22             10 ppt.5 0.6483109657 0.881672387
+23              5 ppt.3 0.6759488300 0.881672387
 24             10 ppt.2 0.7188492847 0.895178878
 25            Control.5 0.7527572248 0.895178878
-26 Procedural control.5 0.7960354126 0.895178878
+26 Procedural control.5 0.7966181305 0.895178878
 27              5 ppt.5 0.8056609899 0.895178878
 28             10 ppt.4 0.8736209962 0.936022496
 29            Control.1 0.9212502285 0.953017478
@@ -1469,60 +1494,60 @@ Random effects:
 
 Conditional model:
  Groups       Name        Variance Std.Dev.
- replicate_id (Intercept) 0.4947   0.7033  
+ replicate_id (Intercept) 0.4947   0.7034  
 Number of obs: 261, groups:  replicate_id, 29
 
 Conditional model:
                                         Estimate Std. Error z value Pr(&gt;|z|)
-(Intercept)                             2.119303   0.759765   2.789  0.00528
-salinity_level15 ppt                   -2.551559   0.603773  -4.226 2.38e-05
-salinity_level20 ppt                   -1.795557   0.548233  -3.275  0.00106
-salinity_level5 ppt                    -0.041792   0.913851  -0.046  0.96352
-salinity_levelControl                  -1.581137   0.561176  -2.818  0.00484
-salinity_levelProcedural control       -1.793392   0.575817  -3.115  0.00184
-t_exp                                  -0.821743   0.084676  -9.705  &lt; 2e-16
-t_rec                                  -0.424649   0.145267  -2.923  0.00346
-post_10                                 0.595802   0.113963   5.228 1.71e-07
-post_15                                 0.114053   0.047298   2.411  0.01589
-post_20                                 0.022456   0.034110   0.658  0.51031
-post_control                           -0.003277   0.037972  -0.086  0.93122
-post_procedural                        -0.017246   0.028914  -0.596  0.55086
-log(initial_polyps)                     0.837880   0.257245   3.257  0.00113
-salinity_level15 ppt:t_exp              0.886990   0.109800   8.078 6.57e-16
-salinity_level20 ppt:t_exp              0.857970   0.097421   8.807  &lt; 2e-16
-salinity_level5 ppt:t_exp              -0.699552   0.328639  -2.129  0.03328
-salinity_levelControl:t_exp             0.893631   0.097870   9.131  &lt; 2e-16
-salinity_levelProcedural control:t_exp  0.914612   0.092725   9.864  &lt; 2e-16
-salinity_level15 ppt:t_rec              0.396254   0.156296   2.535  0.01124
-salinity_level20 ppt:t_rec              0.456985   0.150582   3.035  0.00241
-salinity_level5 ppt:t_rec               0.047903   0.654240   0.073  0.94163
-salinity_levelControl:t_rec             0.406924   0.151221   2.691  0.00713
-salinity_levelProcedural control:t_rec  0.415296   0.148699   2.793  0.00522
+(Intercept)                             0.538184   0.636367   0.846  0.39771
+salinity_level10 ppt                    1.581116   0.561180   2.817  0.00484
+salinity_level15 ppt                   -0.970418   0.566961  -1.712  0.08697
+salinity_level20 ppt                   -0.214473   0.527177  -0.407  0.68413
+salinity_level5 ppt                     1.539336   0.916043   1.680  0.09288
+salinity_levelProcedural control       -0.212255   0.601956  -0.353  0.72438
+t_exp                                   0.071887   0.049076   1.465  0.14298
+t_rec                                  -0.017728   0.042015  -0.422  0.67307
+post_10                                 0.595798   0.113963   5.228 1.71e-07
+post_15                                 0.114050   0.047298   2.411  0.01590
+post_20                                 0.022458   0.034110   0.658  0.51028
+post_control                           -0.003275   0.037972  -0.086  0.93127
+post_procedural                        -0.017246   0.028914  -0.596  0.55088
+log(initial_polyps)                     0.837880   0.257248   3.257  0.00113
+salinity_level10 ppt:t_exp             -0.893629   0.097870  -9.131  &lt; 2e-16
+salinity_level15 ppt:t_exp             -0.006644   0.085408  -0.078  0.93799
+salinity_level20 ppt:t_exp             -0.035656   0.068770  -0.518  0.60412
+salinity_level5 ppt:t_exp              -1.593188   0.321314  -4.958 7.11e-07
+salinity_levelProcedural control:t_exp  0.020983   0.061939   0.339  0.73478
+salinity_level10 ppt:t_rec             -0.406920   0.151221  -2.691  0.00713
+salinity_level15 ppt:t_rec             -0.010663   0.071352  -0.149  0.88120
+salinity_level20 ppt:t_rec              0.050061   0.057770   0.867  0.38619
+salinity_level5 ppt:t_rec              -0.359007   0.639284  -0.562  0.57440
+salinity_levelProcedural control:t_rec  0.008375   0.052669   0.159  0.87366
                                           
-(Intercept)                            ** 
-salinity_level15 ppt                   ***
-salinity_level20 ppt                   ** 
-salinity_level5 ppt                       
-salinity_levelControl                  ** 
-salinity_levelProcedural control       ** 
-t_exp                                  ***
-t_rec                                  ** 
+(Intercept)                               
+salinity_level10 ppt                   ** 
+salinity_level15 ppt                   .  
+salinity_level20 ppt                      
+salinity_level5 ppt                    .  
+salinity_levelProcedural control          
+t_exp                                     
+t_rec                                     
 post_10                                ***
 post_15                                *  
 post_20                                   
 post_control                              
 post_procedural                           
 log(initial_polyps)                    ** 
-salinity_level15 ppt:t_exp             ***
-salinity_level20 ppt:t_exp             ***
-salinity_level5 ppt:t_exp              *  
-salinity_levelControl:t_exp            ***
-salinity_levelProcedural control:t_exp ***
-salinity_level15 ppt:t_rec             *  
-salinity_level20 ppt:t_rec             ** 
+salinity_level10 ppt:t_exp             ***
+salinity_level15 ppt:t_exp                
+salinity_level20 ppt:t_exp                
+salinity_level5 ppt:t_exp              ***
+salinity_levelProcedural control:t_exp    
+salinity_level10 ppt:t_rec             ** 
+salinity_level15 ppt:t_rec                
+salinity_level20 ppt:t_rec                
 salinity_level5 ppt:t_rec                 
-salinity_levelControl:t_rec            ** 
-salinity_levelProcedural control:t_rec ** 
+salinity_levelProcedural control:t_rec    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -1652,55 +1677,55 @@ Number of obs: 270, groups:  replicate_id, 30
 
 Conditional model:
                                         Estimate Std. Error z value Pr(&gt;|z|)
-(Intercept)                             2.812042   0.593662   4.737 2.17e-06
-salinity_level15 ppt                   -2.562029   0.511741  -5.006 5.54e-07
-salinity_level20 ppt                   -1.853381   0.450598  -4.113 3.90e-05
-salinity_level5 ppt                    -0.011861   0.854966  -0.014 0.988932
-salinity_levelControl                  -1.770954   0.461075  -3.841 0.000123
-salinity_levelProcedural control       -1.708305   0.438053  -3.900 9.63e-05
-t_exp                                  -0.842523   0.086200  -9.774  &lt; 2e-16
-t_rec                                  -0.447907   0.146235  -3.063 0.002192
-post_10                                 0.567864   0.115478   4.918 8.77e-07
-post_15                                 0.078272   0.050759   1.542 0.123068
-post_20                                 0.009129   0.037194   0.245 0.806103
-post_control                           -0.006744   0.040579  -0.166 0.867997
-post_procedural                        -0.029765   0.031684  -0.939 0.347497
-log(initial_polyps)                     0.597825   0.190023   3.146 0.001655
-salinity_level15 ppt:t_exp              0.877435   0.111793   7.849 4.20e-15
-salinity_level20 ppt:t_exp              0.867476   0.099565   8.713  &lt; 2e-16
-salinity_level5 ppt:t_exp              -0.695393   0.329265  -2.112 0.034690
-salinity_levelControl:t_exp             0.911438   0.100074   9.108  &lt; 2e-16
-salinity_levelProcedural control:t_exp  0.914914   0.094160   9.717  &lt; 2e-16
-salinity_level15 ppt:t_rec              0.386952   0.157715   2.453 0.014148
-salinity_level20 ppt:t_rec              0.468211   0.152018   3.080 0.002070
-salinity_level5 ppt:t_rec               0.036602   0.652900   0.056 0.955294
-salinity_levelControl:t_rec             0.427039   0.152714   2.796 0.005169
-salinity_levelProcedural control:t_rec  0.418126   0.149942   2.789 0.005294
+(Intercept)                             1.041089   0.497728   2.092 0.036467
+salinity_level10 ppt                    1.770957   0.461077   3.841 0.000123
+salinity_level15 ppt                   -0.791074   0.477104  -1.658 0.097302
+salinity_level20 ppt                   -0.082425   0.428646  -0.192 0.847514
+salinity_level5 ppt                     1.759095   0.849213   2.071 0.038317
+salinity_levelProcedural control        0.062652   0.439119   0.143 0.886546
+t_exp                                   0.068915   0.051061   1.350 0.177122
+t_rec                                  -0.020869   0.044333  -0.471 0.637830
+post_10                                 0.567865   0.115478   4.918 8.77e-07
+post_15                                 0.078271   0.050759   1.542 0.123068
+post_20                                 0.009130   0.037194   0.245 0.806097
+post_control                           -0.006744   0.040579  -0.166 0.868000
+post_procedural                        -0.029765   0.031684  -0.939 0.347500
+log(initial_polyps)                     0.597824   0.190036   3.146 0.001656
+salinity_level10 ppt:t_exp             -0.911438   0.100074  -9.108  &lt; 2e-16
+salinity_level15 ppt:t_exp             -0.034003   0.088125  -0.386 0.699606
+salinity_level20 ppt:t_exp             -0.043962   0.071610  -0.614 0.539273
+salinity_level5 ppt:t_exp              -1.606831   0.321954  -4.991 6.01e-07
+salinity_levelProcedural control:t_exp  0.003475   0.063741   0.055 0.956520
+salinity_level10 ppt:t_rec             -0.427039   0.152714  -2.796 0.005169
+salinity_level15 ppt:t_rec             -0.040086   0.074734  -0.536 0.591694
+salinity_level20 ppt:t_rec              0.041172   0.061151   0.673 0.500759
+salinity_level5 ppt:t_rec              -0.390438   0.638000  -0.612 0.540557
+salinity_levelProcedural control:t_rec -0.008913   0.055628  -0.160 0.872709
                                           
-(Intercept)                            ***
-salinity_level15 ppt                   ***
-salinity_level20 ppt                   ***
-salinity_level5 ppt                       
-salinity_levelControl                  ***
-salinity_levelProcedural control       ***
-t_exp                                  ***
-t_rec                                  ** 
+(Intercept)                            *  
+salinity_level10 ppt                   ***
+salinity_level15 ppt                   .  
+salinity_level20 ppt                      
+salinity_level5 ppt                    *  
+salinity_levelProcedural control          
+t_exp                                     
+t_rec                                     
 post_10                                ***
 post_15                                   
 post_20                                   
 post_control                              
 post_procedural                           
 log(initial_polyps)                    ** 
-salinity_level15 ppt:t_exp             ***
-salinity_level20 ppt:t_exp             ***
-salinity_level5 ppt:t_exp              *  
-salinity_levelControl:t_exp            ***
-salinity_levelProcedural control:t_exp ***
-salinity_level15 ppt:t_rec             *  
-salinity_level20 ppt:t_rec             ** 
+salinity_level10 ppt:t_exp             ***
+salinity_level15 ppt:t_exp                
+salinity_level20 ppt:t_exp                
+salinity_level5 ppt:t_exp              ***
+salinity_levelProcedural control:t_exp    
+salinity_level10 ppt:t_rec             ** 
+salinity_level15 ppt:t_rec                
+salinity_level20 ppt:t_rec                
 salinity_level5 ppt:t_rec                 
-salinity_levelControl:t_rec            ** 
-salinity_levelProcedural control:t_rec ** 
+salinity_levelProcedural control:t_rec    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
