@@ -28,7 +28,7 @@ The analysis evolved through several model formulations as issues with overdispe
 ## Model development summary
 
 | Model | Purpose | Outcome | Decision |
-|------------------|------------------|------------------|------------------|
+|--------------|--------------|-------------------------------|--------------|
 | M1 | Phase-based GLMM | Unstable estimates for 5 ppt due to complete absence of post-recovery polyps | Modified |
 | M2 | Account for initial abundance | Same estimation problem remained | Modified |
 | M3 | Piecewise slopes | Improved fit and reduced instability | Extended |
@@ -36,15 +36,32 @@ The analysis evolved through several model formulations as issues with overdispe
 | M5 | Address non-estimable 5 ppt slope | Stable estimates and interpretable results | Preferred |
 | M8 | Random-slope sensitivity | Similar conclusions | Sensitivity analysis |
 
+## Significance tests
+
+Tukey's pairwise adjustment found:
+
+- 5 ppt and 10 ppt treatments differed significantly from the control during the exposure period
+
+- No treatments differed from the control during the recovery period
+
+Dunnett's pairwise adjustment found:
+
+- 5 ppt and 10 ppt treatments differed significantly from the control during the exposure period
+
+- The 10 ppt treatment differed from the control during the recovery period
+
+------------------------------------------------------------------------
+
 # Set up file
 
 ### Load libraries
 
 ```{r}
-# load libaries
+# load libraries
 library(tidyverse)
 library(glmmTMB)
 library(DHARMa)
+library(emmeans)
 ```
 
 ### Load data
@@ -681,7 +698,7 @@ AIC(m5, m8)
 
 ## Interpretation
 
-The random-slope model improved fit modestly.
+The random-slope model improved fit a little bit.
 
 However:
 
@@ -704,16 +721,20 @@ A key objective was to determine whether conclusions were robust across alternat
 
 ### Exposure Phase
 
-- Polyp abundance declined most rapidly in the 5 ppt treatment.
+- Polyp abundance declined most rapidly in the 5 ppt treatment. Significant at p = 0.033
 - Polyp abundance also declined substantially in the 10 ppt treatment.
+- Other treatments and control were mostly stable
 
 ### Recovery Phase
 
-- The 10 ppt treatment continued to exhibit a more negative trajectory than the controls.
+- The 5 and 10 ppt treatments continued to exhibit a more negative trajectory than the controls, but the slopes are less negative.
+- Rate of decline is slower
 
 ### Post-Recovery Phase
 
 - The 10 ppt treatment exhibited the strongest increase in abundance.
+- 15ppt had a smaller increase
+- 20ppt and controls have very little increase.
 
 These patterns were observed consistently across model specifications.
 
@@ -759,6 +780,135 @@ Although Model 8 achieved a slightly lower AIC, the increase in complexity did n
 
 Therefore, Model 5 was considered the most parsimonious and interpretable representation of the data.
 
+------------------------------------------------------------------------
+
+# Where there significant differences between treatments?
+
+## Tukey's pairwise comparisons
+
+### Exposure
+
+Test the difference between the treatments during exposure.
+
+```{r}
+exp_slopes <- emtrends(
+  m5,
+  ~ salinity_level,
+  var = "t_exp"
+)
+
+summary(exp_slopes)
+
+pairs(exp_slopes, adjust = "tukey")
+confint(pairs(exp_slopes), adjust = "tukey")
+```
+
+### Differences between treatment slopes
+
+| Comparison | Difference in slopes | 95% CI | Adjusted p-value |
+|----|----|----|----|
+| 5 vs Control | -1.593 | \[-2.509, -0.678\] | \<0.0001 |
+| 10 vs Control | -0.894 | \[-1.173, -0.615\] | \<0.0001 |
+| 15 vs Control | -0.007 | \[-0.250, 0.237\] | 1.0000 |
+| 20 vs Control | -0.036 | \[-0.232, 0.160\] | 0.9955 |
+| Procedural vs Control | 0.008 | \[-0.165, 0.181\] | 1.0000 |
+
+Pairwise comparisons using Tukey-adjusted contrasts indicated that slopes differed significantly between the control and both the 5 ppt (estimate = -1.593, 95% CI \[-2.509, -0.678\], p \< 0.0001) and 10 ppt treatments (estimate = -0.894, 95% CI \[-1.173, -0.615\], p \< 0.0001). No significant differences in slopes were detected between the control and the 15 ppt, 20 ppt, or procedural control treatments.
+
+### Recovery
+
+```{r}
+rec_slopes <- emtrends(
+  m5,
+  ~ salinity_level,
+  var = "t_rec"
+)
+
+summary(rec_slopes)
+
+pairs(rec_slopes, adjust = "tukey")
+confint(pairs(rec_slopes), adjust = "tukey")
+```
+
+### Differences between treatment slopes
+
+| Comparison | Difference in slopes | 95% CI | Adjusted p-value |
+|------------------|------------------|------------------|------------------|
+| 5 vs Control | -0.359 | \[-2.18, 1.463\] | 0.9934 |
+| 10 vs Control | -0.407 | \[-0.838, 0.024\] | 0.077 |
+| 15 vs Control | -0.011 | \[-0.214, 0.192\] | 1.0000 |
+| 20 vs Control | -0.036 | \[-0.115, 0.215\] | 0.9544 |
+| Procedural vs Control | 0.004 | \[-0.144, 0.152\] | 1.0000 |
+
+Pairwise comparisons using Tukey-adjusted contrasts indicated that no significant differences in slopes were detected between the control and any treatments during the recovery phase.
+
+```{r}
+# Exposure comparisons against experimental control
+contrast(
+  exp_slopes,
+  method = "trt.vs.ctrl",
+  ref = "Control",
+  adjust = "mvt"
+)
+
+# Recovery comparisons against experimental control
+contrast(
+  rec_slopes,
+  method = "trt.vs.ctrl",
+  ref = "Control",
+  adjust = "mvt"
+)
+```
+
+## Dunnett's pairwise comparisons
+
+### Exposure
+
+```{r}
+# Compare each treatment against the control
+dunnett_slopes <- contrast(
+  exp_slopes,
+  method = "trt.vs.ctrl",
+  ref = "Control",
+  adjust = "dunnett"
+)
+
+# View results
+summary(dunnett_slopes)
+
+summary(
+  dunnett_slopes,
+  infer = c(TRUE, TRUE),
+  adjust = "dunnett"
+)
+```
+
+Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and both the 5 ppt (estimate = -1.593, 95% CI \[-2.404, -0.782\], p \< 0.0001) and 10 ppt treatments (estimate = -0.894, 95% CI \[-1.141, -0.647\], p \< 0.0001). No significant differences in slopes were detected between the control and the 15 ppt, 20 ppt, or procedural control treatments.
+
+Recoveery
+
+```{r}
+# Compare each treatment against the control
+dunnett_slopes_rec <- contrast(
+  rec_slopes,
+  method = "trt.vs.ctrl",
+  ref = "Control",
+  adjust = "dunnett"
+)
+
+# View results
+summary(dunnett_slopes_rec)
+summary(
+  dunnett_slopes_rec,
+  infer = c(TRUE, TRUE),
+  adjust = "dunnett"
+)
+```
+
+Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and the 10 ppt treatments (estimate = -0.407, 95% CI \[-0.789, -0.025\], p \< 0.05). No significant differences in slopes were detected between the control and the 5 ppt, 15 ppt, 20 ppt, or procedural control treatments.
+
+------------------------------------------------------------------------
+
 # Questions for Discussion
 
 1.  Do you agree that model 5 is the most appropirate?
@@ -769,4 +919,8 @@ Therefore, Model 5 was considered the most parsimonious and interpretable repres
 
 4.  Should model 8 be presented as a formal sensitivity analysis or moved to supplementary material?
 
-5.  Are there any other checks or tests I should do?
+5.  Should I use Tukey's or Dunnett's pairwise adjustment to check significance between the treatment and control?
+
+    1.  Should I be checking differences between treatments, or just between treatment and control.
+
+6.  Are there any other checks or tests I should do?

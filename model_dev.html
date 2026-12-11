@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Davina Gifford">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-11">
 
 <title>Longitudinal Analysis of Polyp Abundance</title>
 <style>
@@ -92,6 +92,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#aim" id="toc-aim" class="nav-link active" data-scroll-target="#aim"><span class="header-section-number">1</span> Aim</a>
   <ul class="collapse">
   <li><a href="#model-development-summary" id="toc-model-development-summary" class="nav-link" data-scroll-target="#model-development-summary"><span class="header-section-number">1.1</span> Model development summary</a></li>
+  <li><a href="#significance-tests" id="toc-significance-tests" class="nav-link" data-scroll-target="#significance-tests"><span class="header-section-number">1.2</span> Significance tests</a></li>
   </ul></li>
   <li><a href="#set-up-file" id="toc-set-up-file" class="nav-link" data-scroll-target="#set-up-file"><span class="header-section-number">2</span> Set up file</a>
   <ul class="collapse">
@@ -229,7 +230,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#preferred-model" id="toc-preferred-model" class="nav-link" data-scroll-target="#preferred-model"><span class="header-section-number">17.1</span> Preferred Model</a></li>
   <li><a href="#justification" id="toc-justification" class="nav-link" data-scroll-target="#justification"><span class="header-section-number">17.2</span> Justification</a></li>
   </ul></li>
-  <li><a href="#questions-for-discussion" id="toc-questions-for-discussion" class="nav-link" data-scroll-target="#questions-for-discussion"><span class="header-section-number">18</span> Questions for Discussion</a></li>
+  <li><a href="#where-there-significant-differences-between-treatments" id="toc-where-there-significant-differences-between-treatments" class="nav-link" data-scroll-target="#where-there-significant-differences-between-treatments"><span class="header-section-number">18</span> Where there significant differences between treatments?</a>
+  <ul class="collapse">
+  <li><a href="#tukeys-pairwise-comparisons" id="toc-tukeys-pairwise-comparisons" class="nav-link" data-scroll-target="#tukeys-pairwise-comparisons"><span class="header-section-number">18.1</span> Tukey’s pairwise comparisons</a>
+  <ul class="collapse">
+  <li><a href="#exposure" id="toc-exposure" class="nav-link" data-scroll-target="#exposure"><span class="header-section-number">18.1.1</span> Exposure</a></li>
+  <li><a href="#differences-between-treatment-slopes" id="toc-differences-between-treatment-slopes" class="nav-link" data-scroll-target="#differences-between-treatment-slopes"><span class="header-section-number">18.1.2</span> Differences between treatment slopes</a></li>
+  <li><a href="#recovery" id="toc-recovery" class="nav-link" data-scroll-target="#recovery"><span class="header-section-number">18.1.3</span> Recovery</a></li>
+  <li><a href="#differences-between-treatment-slopes-1" id="toc-differences-between-treatment-slopes-1" class="nav-link" data-scroll-target="#differences-between-treatment-slopes-1"><span class="header-section-number">18.1.4</span> Differences between treatment slopes</a></li>
+  </ul></li>
+  <li><a href="#dunnetts-pairwise-comparisons" id="toc-dunnetts-pairwise-comparisons" class="nav-link" data-scroll-target="#dunnetts-pairwise-comparisons"><span class="header-section-number">18.2</span> Dunnett’s pairwise comparisons</a>
+  <ul class="collapse">
+  <li><a href="#exposure-1" id="toc-exposure-1" class="nav-link" data-scroll-target="#exposure-1"><span class="header-section-number">18.2.1</span> Exposure</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#questions-for-discussion" id="toc-questions-for-discussion" class="nav-link" data-scroll-target="#questions-for-discussion"><span class="header-section-number">19</span> Questions for Discussion</a></li>
   </ul>
 </nav>
 </div>
@@ -255,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -279,10 +294,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1.1" class="anchored" data-anchor-id="model-development-summary"><span class="header-section-number">1.1</span> Model development summary</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 42%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -332,16 +347,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
+<section id="significance-tests" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="significance-tests"><span class="header-section-number">1.2</span> Significance tests</h2>
+<p>Tukey’s pairwise adjustment found:</p>
+<ul>
+<li><p>5 ppt and 10 ppt treatments differed significantly from the control during the exposure period</p></li>
+<li><p>No treatments differed from the control during the recovery period</p></li>
+</ul>
+<p>Dunnett’s pairwise adjustment found:</p>
+<ul>
+<li><p>5 ppt and 10 ppt treatments differed significantly from the control during the exposure period</p></li>
+<li><p>The 10 ppt treatment differed from the control during the recovery period</p></li>
+</ul>
+<hr>
+</section>
 </section>
 <section id="set-up-file" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Set up file</h1>
 <section id="load-libraries" class="level3" data-number="2.0.1">
 <h3 data-number="2.0.1" class="anchored" data-anchor-id="load-libraries"><span class="header-section-number">2.0.1</span> Load libraries</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load libaries</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load libraries</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmmTMB)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DHARMa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DHARMa)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="load-data" class="level3" data-number="2.0.2">
@@ -1744,7 +1774,7 @@ m8 27 1202.249</code></pre>
 </section>
 <section id="interpretation-7" class="level2" data-number="14.4">
 <h2 data-number="14.4" class="anchored" data-anchor-id="interpretation-7"><span class="header-section-number">14.4</span> Interpretation</h2>
-<p>The random-slope model improved fit modestly.</p>
+<p>The random-slope model improved fit a little bit.</p>
 <p>However:</p>
 <ul>
 <li>treatment estimates were largely unchanged,</li>
@@ -1767,20 +1797,24 @@ m8 27 1202.249</code></pre>
 <section id="exposure-phase" class="level3" data-number="15.1.1">
 <h3 data-number="15.1.1" class="anchored" data-anchor-id="exposure-phase"><span class="header-section-number">15.1.1</span> Exposure Phase</h3>
 <ul>
-<li>Polyp abundance declined most rapidly in the 5 ppt treatment.</li>
+<li>Polyp abundance declined most rapidly in the 5 ppt treatment. Significant at p = 0.033</li>
 <li>Polyp abundance also declined substantially in the 10 ppt treatment.</li>
+<li>Other treatments and control were mostly stable</li>
 </ul>
 </section>
 <section id="recovery-phase" class="level3" data-number="15.1.2">
 <h3 data-number="15.1.2" class="anchored" data-anchor-id="recovery-phase"><span class="header-section-number">15.1.2</span> Recovery Phase</h3>
 <ul>
-<li>The 10 ppt treatment continued to exhibit a more negative trajectory than the controls.</li>
+<li>The 5 and 10 ppt treatments continued to exhibit a more negative trajectory than the controls, but the slopes are less negative.</li>
+<li>Rate of decline is slower</li>
 </ul>
 </section>
 <section id="post-recovery-phase" class="level3" data-number="15.1.3">
 <h3 data-number="15.1.3" class="anchored" data-anchor-id="post-recovery-phase"><span class="header-section-number">15.1.3</span> Post-Recovery Phase</h3>
 <ul>
 <li>The 10 ppt treatment exhibited the strongest increase in abundance.</li>
+<li>15ppt had a smaller increase</li>
+<li>20ppt and controls have very little increase.</li>
 </ul>
 <p>These patterns were observed consistently across model specifications.</p>
 <hr>
@@ -1827,15 +1861,393 @@ m8 27 1202.249</code></pre>
 </ul>
 <p>Although Model 8 achieved a slightly lower AIC, the increase in complexity did not substantially alter biological conclusions.</p>
 <p>Therefore, Model 5 was considered the most parsimonious and interpretable representation of the data.</p>
+<hr>
 </section>
 </section>
-<section id="questions-for-discussion" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> Questions for Discussion</h1>
+<section id="where-there-significant-differences-between-treatments" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> Where there significant differences between treatments?</h1>
+<section id="tukeys-pairwise-comparisons" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="tukeys-pairwise-comparisons"><span class="header-section-number">18.1</span> Tukey’s pairwise comparisons</h2>
+<section id="exposure" class="level3" data-number="18.1.1">
+<h3 data-number="18.1.1" class="anchored" data-anchor-id="exposure"><span class="header-section-number">18.1.1</span> Exposure</h3>
+<p>Test the difference between the treatments during exposure.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>exp_slopes <span class="ot">&lt;-</span> <span class="fu">emtrends</span>(</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  m5,</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span> salinity_level,</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">var =</span> <span class="st">"t_exp"</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(exp_slopes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> salinity_level     t_exp.trend     SE  df asymp.LCL asymp.UCL
+ Control                 0.0719 0.0491 Inf   -0.0243     0.168
+ 10 ppt                 -0.8217 0.0847 Inf   -0.9877    -0.656
+ 15 ppt                  0.0652 0.0699 Inf   -0.0718     0.202
+ 20 ppt                  0.0362 0.0482 Inf   -0.0582     0.131
+ 5 ppt                  -1.5213 0.3180 Inf   -2.1436    -0.899
+ Procedural control      0.0797 0.0356 Inf    0.0100     0.149
+
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(exp_slopes, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ Control - 10 ppt              0.89363 0.0979 Inf   9.131 &lt;0.0001
+ Control - 15 ppt              0.00664 0.0854 Inf   0.078  1.0000
+ Control - 20 ppt              0.03566 0.0688 Inf   0.519  0.9955
+ Control - 5 ppt               1.59317 0.3210 Inf   4.958 &lt;0.0001
+ Control - Procedural control -0.00786 0.0606 Inf  -0.130  1.0000
+ 10 ppt - 15 ppt              -0.88699 0.1100 Inf  -8.078 &lt;0.0001
+ 10 ppt - 20 ppt              -0.85797 0.0974 Inf  -8.807 &lt;0.0001
+ 10 ppt - 5 ppt                0.69954 0.3290 Inf   2.129  0.2724
+ 10 ppt - Procedural control  -0.90149 0.0918 Inf  -9.816 &lt;0.0001
+ 15 ppt - 20 ppt               0.02902 0.0849 Inf   0.342  0.9994
+ 15 ppt - 5 ppt                1.58653 0.3250 Inf   4.879 &lt;0.0001
+ 15 ppt - Procedural control  -0.01450 0.0784 Inf  -0.185  1.0000
+ 20 ppt - 5 ppt                1.55751 0.3210 Inf   4.849 &lt;0.0001
+ 20 ppt - Procedural control  -0.04352 0.0599 Inf  -0.727  0.9787
+ 5 ppt - Procedural control   -1.60103 0.3200 Inf  -5.011 &lt;0.0001
+
+P value adjustment: tukey method for comparing a family of 6 estimates </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(<span class="fu">pairs</span>(exp_slopes), <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df asymp.LCL asymp.UCL
+ Control - 10 ppt              0.89363 0.0979 Inf     0.615     1.173
+ Control - 15 ppt              0.00664 0.0854 Inf    -0.237     0.250
+ Control - 20 ppt              0.03566 0.0688 Inf    -0.160     0.232
+ Control - 5 ppt               1.59317 0.3210 Inf     0.678     2.509
+ Control - Procedural control -0.00786 0.0606 Inf    -0.181     0.165
+ 10 ppt - 15 ppt              -0.88699 0.1100 Inf    -1.200    -0.574
+ 10 ppt - 20 ppt              -0.85797 0.0974 Inf    -1.136    -0.580
+ 10 ppt - 5 ppt                0.69954 0.3290 Inf    -0.237     1.636
+ 10 ppt - Procedural control  -0.90149 0.0918 Inf    -1.163    -0.640
+ 15 ppt - 20 ppt               0.02902 0.0849 Inf    -0.213     0.271
+ 15 ppt - 5 ppt                1.58653 0.3250 Inf     0.660     2.513
+ 15 ppt - Procedural control  -0.01450 0.0784 Inf    -0.238     0.209
+ 20 ppt - 5 ppt                1.55751 0.3210 Inf     0.642     2.473
+ 20 ppt - Procedural control  -0.04352 0.0599 Inf    -0.214     0.127
+ 5 ppt - Procedural control   -1.60103 0.3200 Inf    -2.512    -0.690
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates </code></pre>
+</div>
+</div>
+</section>
+<section id="differences-between-treatment-slopes" class="level3" data-number="18.1.2">
+<h3 data-number="18.1.2" class="anchored" data-anchor-id="differences-between-treatment-slopes"><span class="header-section-number">18.1.2</span> Differences between treatment slopes</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Difference in slopes</th>
+<th>95% CI</th>
+<th>Adjusted p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 vs Control</td>
+<td>-1.593</td>
+<td>[-2.509, -0.678]</td>
+<td>&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td>10 vs Control</td>
+<td>-0.894</td>
+<td>[-1.173, -0.615]</td>
+<td>&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td>15 vs Control</td>
+<td>-0.007</td>
+<td>[-0.250, 0.237]</td>
+<td>1.0000</td>
+</tr>
+<tr class="even">
+<td>20 vs Control</td>
+<td>-0.036</td>
+<td>[-0.232, 0.160]</td>
+<td>0.9955</td>
+</tr>
+<tr class="odd">
+<td>Procedural vs Control</td>
+<td>0.008</td>
+<td>[-0.165, 0.181]</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>Pairwise comparisons using Tukey-adjusted contrasts indicated that slopes differed significantly between the control and both the 5 ppt (estimate = -1.593, 95% CI [-2.509, -0.678], p &lt; 0.0001) and 10 ppt treatments (estimate = -0.894, 95% CI [-1.173, -0.615], p &lt; 0.0001). No significant differences in slopes were detected between the control and the 15 ppt, 20 ppt, or procedural control treatments.</p>
+</section>
+<section id="recovery" class="level3" data-number="18.1.3">
+<h3 data-number="18.1.3" class="anchored" data-anchor-id="recovery"><span class="header-section-number">18.1.3</span> Recovery</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>rec_slopes <span class="ot">&lt;-</span> <span class="fu">emtrends</span>(</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  m5,</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span> salinity_level,</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">var =</span> <span class="st">"t_rec"</span></span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rec_slopes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> salinity_level     t_rec.trend     SE  df asymp.LCL asymp.UCL
+ Control                -0.0177 0.0420 Inf   -0.1001    0.0646
+ 10 ppt                 -0.4247 0.1450 Inf   -0.7094   -0.1399
+ 15 ppt                 -0.0284 0.0577 Inf   -0.1414    0.0846
+ 20 ppt                  0.0323 0.0397 Inf   -0.0454    0.1100
+ 5 ppt                  -0.3767 0.6380 Inf   -1.6270    0.8735
+ Procedural control     -0.0218 0.0306 Inf   -0.0818    0.0383
+
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(rec_slopes, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ Control - 10 ppt              0.40693 0.1510 Inf   2.691  0.0770
+ Control - 15 ppt              0.01067 0.0714 Inf   0.150  1.0000
+ Control - 20 ppt             -0.05006 0.0578 Inf  -0.867  0.9544
+ Control - 5 ppt               0.35901 0.6390 Inf   0.562  0.9934
+ Control - Procedural control  0.00405 0.0520 Inf   0.078  1.0000
+ 10 ppt - 15 ppt              -0.39626 0.1560 Inf  -2.535  0.1139
+ 10 ppt - 20 ppt              -0.45699 0.1510 Inf  -3.035  0.0291
+ 10 ppt - 5 ppt               -0.04792 0.6540 Inf  -0.073  1.0000
+ 10 ppt - Procedural control  -0.40287 0.1480 Inf  -2.714  0.0725
+ 15 ppt - 20 ppt              -0.06073 0.0700 Inf  -0.868  0.9542
+ 15 ppt - 5 ppt                0.34834 0.6400 Inf   0.544  0.9943
+ 15 ppt - Procedural control  -0.00662 0.0653 Inf  -0.101  1.0000
+ 20 ppt - 5 ppt                0.40907 0.6390 Inf   0.640  0.9880
+ 20 ppt - Procedural control   0.05411 0.0501 Inf   1.080  0.8896
+ 5 ppt - Procedural control   -0.35496 0.6390 Inf  -0.556  0.9937
+
+P value adjustment: tukey method for comparing a family of 6 estimates </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(<span class="fu">pairs</span>(rec_slopes), <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df asymp.LCL asymp.UCL
+ Control - 10 ppt              0.40693 0.1510 Inf   -0.0240    0.8379
+ Control - 15 ppt              0.01067 0.0714 Inf   -0.1927    0.2140
+ Control - 20 ppt             -0.05006 0.0578 Inf   -0.2147    0.1146
+ Control - 5 ppt               0.35901 0.6390 Inf   -1.4627    2.1807
+ Control - Procedural control  0.00405 0.0520 Inf   -0.1441    0.1522
+ 10 ppt - 15 ppt              -0.39626 0.1560 Inf   -0.8417    0.0491
+ 10 ppt - 20 ppt              -0.45699 0.1510 Inf   -0.8861   -0.0279
+ 10 ppt - 5 ppt               -0.04792 0.6540 Inf   -1.9123    1.8164
+ 10 ppt - Procedural control  -0.40287 0.1480 Inf   -0.8260    0.0202
+ 15 ppt - 20 ppt              -0.06073 0.0700 Inf   -0.2602    0.1387
+ 15 ppt - 5 ppt                0.34834 0.6400 Inf   -1.4769    2.1735
+ 15 ppt - Procedural control  -0.00662 0.0653 Inf   -0.1927    0.1795
+ 20 ppt - 5 ppt                0.40907 0.6390 Inf   -1.4122    2.2304
+ 20 ppt - Procedural control   0.05411 0.0501 Inf   -0.0887    0.1969
+ 5 ppt - Procedural control   -0.35496 0.6390 Inf   -2.1748    1.4649
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates </code></pre>
+</div>
+</div>
+</section>
+<section id="differences-between-treatment-slopes-1" class="level3" data-number="18.1.4">
+<h3 data-number="18.1.4" class="anchored" data-anchor-id="differences-between-treatment-slopes-1"><span class="header-section-number">18.1.4</span> Differences between treatment slopes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Difference in slopes</th>
+<th>95% CI</th>
+<th>Adjusted p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 vs Control</td>
+<td>-0.359</td>
+<td>[-2.18, 1.463]</td>
+<td>0.9934</td>
+</tr>
+<tr class="even">
+<td>10 vs Control</td>
+<td>-0.407</td>
+<td>[-0.838, 0.024]</td>
+<td>0.077</td>
+</tr>
+<tr class="odd">
+<td>15 vs Control</td>
+<td>-0.011</td>
+<td>[-0.214, 0.192]</td>
+<td>1.0000</td>
+</tr>
+<tr class="even">
+<td>20 vs Control</td>
+<td>-0.036</td>
+<td>[-0.115, 0.215]</td>
+<td>0.9544</td>
+</tr>
+<tr class="odd">
+<td>Procedural vs Control</td>
+<td>0.004</td>
+<td>[-0.144, 0.152]</td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>Pairwise comparisons using Tukey-adjusted contrasts indicated that no significant differences in slopes were detected between the control and any treatments during the recovery phase.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exposure comparisons against experimental control</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contrast</span>(</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  exp_slopes,</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"trt.vs.ctrl"</span>,</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref =</span> <span class="st">"Control"</span>,</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"mvt"</span></span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ 10 ppt - Control             -0.89363 0.0979 Inf  -9.131 &lt;0.0001
+ 15 ppt - Control             -0.00664 0.0854 Inf  -0.078  1.0000
+ 20 ppt - Control             -0.03566 0.0688 Inf  -0.519  0.9857
+ 5 ppt - Control              -1.59317 0.3210 Inf  -4.958 &lt;0.0001
+ Procedural control - Control  0.00786 0.0606 Inf   0.130  1.0000
+
+P value adjustment: mvt method for 5 tests </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recovery comparisons against experimental control</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="fu">contrast</span>(</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>  rec_slopes,</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"trt.vs.ctrl"</span>,</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref =</span> <span class="st">"Control"</span>,</span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"mvt"</span></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ 10 ppt - Control             -0.40693 0.1510 Inf  -2.691  0.0333
+ 15 ppt - Control             -0.01067 0.0714 Inf  -0.150  1.0000
+ 20 ppt - Control              0.05006 0.0578 Inf   0.867  0.8907
+ 5 ppt - Control              -0.35901 0.6390 Inf  -0.562  0.9809
+ Procedural control - Control -0.00405 0.0520 Inf  -0.078  1.0000
+
+P value adjustment: mvt method for 5 tests </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="dunnetts-pairwise-comparisons" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="dunnetts-pairwise-comparisons"><span class="header-section-number">18.2</span> Dunnett’s pairwise comparisons</h2>
+<section id="exposure-1" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="exposure-1"><span class="header-section-number">18.2.1</span> Exposure</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare each treatment against the control</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>dunnett_slopes <span class="ot">&lt;-</span> <span class="fu">contrast</span>(</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  exp_slopes,</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"trt.vs.ctrl"</span>,</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref =</span> <span class="st">"Control"</span>,</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"dunnett"</span></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a><span class="co"># View results</span></span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dunnett_slopes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ 10 ppt - Control             -0.89363 0.0979 Inf  -9.131 &lt;0.0001
+ 15 ppt - Control             -0.00664 0.0854 Inf  -0.078  0.9997
+ 20 ppt - Control             -0.03566 0.0688 Inf  -0.519  0.9473
+ 5 ppt - Control              -1.59317 0.3210 Inf  -4.958 &lt;0.0001
+ Procedural control - Control  0.00786 0.0606 Inf   0.130  0.9987
+
+P value adjustment: dunnettx method for 5 tests </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>  dunnett_slopes,</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">infer =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"dunnett"</span></span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df asymp.LCL asymp.UCL z.ratio
+ 10 ppt - Control             -0.89363 0.0979 Inf    -1.141    -0.647  -9.131
+ 15 ppt - Control             -0.00664 0.0854 Inf    -0.222     0.209  -0.078
+ 20 ppt - Control             -0.03566 0.0688 Inf    -0.209     0.138  -0.519
+ 5 ppt - Control              -1.59317 0.3210 Inf    -2.404    -0.782  -4.958
+ Procedural control - Control  0.00786 0.0606 Inf    -0.145     0.161   0.130
+ p.value
+ &lt;0.0001
+  0.9997
+  0.9473
+ &lt;0.0001
+  0.9987
+
+Confidence level used: 0.95 
+Conf-level adjustment: dunnettx method for 5 estimates 
+P value adjustment: dunnettx method for 5 tests </code></pre>
+</div>
+</div>
+<p>Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and both the 5 ppt (estimate = -1.593, 95% CI [-2.404, -0.782], p &lt; 0.0001) and 10 ppt treatments (estimate = -0.894, 95% CI [-1.141, -0.647], p &lt; 0.0001). No significant differences in slopes were detected between the control and the 15 ppt, 20 ppt, or procedural control treatments.</p>
+<p>Recoveery</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare each treatment against the control</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>dunnett_slopes_rec <span class="ot">&lt;-</span> <span class="fu">contrast</span>(</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  rec_slopes,</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"trt.vs.ctrl"</span>,</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref =</span> <span class="st">"Control"</span>,</span>
+<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"dunnett"</span></span>
+<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a><span class="co"># View results</span></span>
+<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dunnett_slopes_rec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df z.ratio p.value
+ 10 ppt - Control             -0.40693 0.1510 Inf  -2.691  0.0315
+ 15 ppt - Control             -0.01067 0.0714 Inf  -0.150  0.9981
+ 20 ppt - Control              0.05006 0.0578 Inf   0.867  0.8095
+ 5 ppt - Control              -0.35901 0.6390 Inf  -0.562  0.9353
+ Procedural control - Control -0.00405 0.0520 Inf  -0.078  0.9997
+
+P value adjustment: dunnettx method for 5 tests </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>  dunnett_slopes_rec,</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">infer =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">adjust =</span> <span class="st">"dunnett"</span></span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                     estimate     SE  df asymp.LCL asymp.UCL z.ratio
+ 10 ppt - Control             -0.40693 0.1510 Inf   -0.7886   -0.0253  -2.691
+ 15 ppt - Control             -0.01067 0.0714 Inf   -0.1908    0.1694  -0.150
+ 20 ppt - Control              0.05006 0.0578 Inf   -0.0957    0.1959   0.867
+ 5 ppt - Control              -0.35901 0.6390 Inf   -1.9725    1.2544  -0.562
+ Procedural control - Control -0.00405 0.0520 Inf   -0.1353    0.1272  -0.078
+ p.value
+  0.0315
+  0.9981
+  0.8095
+  0.9353
+  0.9997
+
+Confidence level used: 0.95 
+Conf-level adjustment: dunnettx method for 5 estimates 
+P value adjustment: dunnettx method for 5 tests </code></pre>
+</div>
+</div>
+<p>Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and the 10 ppt treatments (estimate = -0.407, 95% CI [-0.789, -0.025], p &lt; 0.05). No significant differences in slopes were detected between the control and the 5 ppt, 15 ppt, 20 ppt, or procedural control treatments.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="questions-for-discussion" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Questions for Discussion</h1>
 <ol type="1">
 <li><p>Do you agree that model 5 is the most appropirate?</p></li>
 <li><p>Should the residual heterogeneity be considered sufficiently minor to proceed with analysis?</p></li>
 <li><p>How should I deal with the complete collapse of the 5 ppt treatment ?</p></li>
 <li><p>Should model 8 be presented as a formal sensitivity analysis or moved to supplementary material?</p></li>
+<li><p>Should I use Tukey’s or Dunnett’s pairwise adjustment to check significance between the treatment and control?</p>
+<ol type="1">
+<li>Should I be checking differences between treatments, or just between treatment and control.</li>
+</ol></li>
 <li><p>Are there any other checks or tests I should do?</p></li>
 </ol>
 </section>

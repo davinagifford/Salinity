@@ -90,6 +90,15 @@ polyp_data <- polyp_data %>%
   filter(Day > 1) %>% 
   droplevels()
 
+# change the order of the treatment category so that the Control is the reference treatment
+polyp_data <- polyp_data %>%
+  mutate(
+    salinity_level = relevel(
+      salinity_level,
+      ref = "Control"
+    )
+  )
+
 # visualise the data
 
 ggplot(
