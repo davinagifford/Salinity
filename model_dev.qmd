@@ -28,7 +28,7 @@ The analysis evolved through several model formulations as issues with overdispe
 ## Model development summary
 
 | Model | Purpose | Outcome | Decision |
-|--------------|--------------|-------------------------------|--------------|
+|---------------|---------------|---------------------------|---------------|
 | M1 | Phase-based GLMM | Unstable estimates for 5 ppt due to complete absence of post-recovery polyps | Modified |
 | M2 | Account for initial abundance | Same estimation problem remained | Modified |
 | M3 | Piecewise slopes | Improved fit and reduced instability | Extended |
@@ -40,9 +40,11 @@ The analysis evolved through several model formulations as issues with overdispe
 
 Tukey's pairwise adjustment found:
 
-- 5 ppt and 10 ppt treatments differed significantly from the control during the exposure period
+- 5 ppt and 10 ppt treatments differed significantly from both the controls and from the 15 and 20 ppt treatments during the exposure period (p \< 0.0001)
 
 - No treatments differed from the control during the recovery period
+
+- 10 ppt differeed significantly from the 20 ppt treatment during recovery (p = 0.03)
 
 Dunnett's pairwise adjustment found:
 
