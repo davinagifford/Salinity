@@ -28,7 +28,7 @@ The analysis evolved through several model formulations as issues with overdispe
 ## Model development summary
 
 | Model | Purpose | Outcome | Decision |
-|---------------|---------------|---------------------------|---------------|
+|----------------|----------------|-------------------------|----------------|
 | M1 | Phase-based GLMM | Unstable estimates for 5 ppt due to complete absence of post-recovery polyps | Modified |
 | M2 | Account for initial abundance | Same estimation problem remained | Modified |
 | M3 | Piecewise slopes | Improved fit and reduced instability | Extended |
@@ -44,7 +44,7 @@ Tukey's pairwise adjustment found:
 
 - No treatments differed from the control during the recovery period
 
-- 10 ppt differeed significantly from the 20 ppt treatment during recovery (p = 0.03)
+- 10 ppt differed significantly from the 20 ppt treatment during recovery (p = 0.03)
 
 Dunnett's pairwise adjustment found:
 
@@ -244,7 +244,7 @@ Initial abundance was a significant predictor of later abundance.
 However:
 
 - treatment effects remained largely unchanged,
-- separation issues associated with the 5 ppt treatment persisted.
+- Still issues with the 5 ppt treatment.
 - AIC value improved but was still quite large.
 
 ### Conclusion
@@ -862,52 +862,96 @@ contrast(
 )
 ```
 
-## Dunnett's pairwise comparisons
+### Post - Recovery
 
-### Exposure
+Removing the 5 ppt treatment from the model means that instead of being able to do a Tukey's post hoc test using emmeans, I need to compare the slopes. I'm using the multcomp package from the book "Multiple Comparisons Using R" (Bretz, Hothorn, Westfall, 2010, CRC Press)
 
 ```{r}
-# Compare each treatment against the control
-dunnett_slopes <- contrast(
-  exp_slopes,
-  method = "trt.vs.ctrl",
-  ref = "Control",
-  adjust = "dunnett"
+library(multcomp)
+
+# create data for comparison
+post_names <- c(
+  "post_10",
+  "post_15",
+  "post_20",
+  "post_control",
+  "post_procedural"
 )
 
-# View results
-summary(dunnett_slopes)
+# get the coefficient names from the m5 model
+coef_names <- names(fixef(m5)$cond)
 
-summary(
-  dunnett_slopes,
-  infer = c(TRUE, TRUE),
-  adjust = "dunnett"
+# create a matrix to use for the comparisons
+K <- diag(length(coef_names))
+
+colnames(K) <- coef_names
+rownames(K) <- coef_names
+
+# keep only the coefficients for the post recovery phase
+K <- K[post_names, , drop = FALSE]
+
+# Create all pairwise comparisons
+post_contrasts <- contrMat(
+  rep(1, 5),
+  type = "Tukey"
+) %*% K
+
+# Assign treatment names
+treatments <- c(
+  "10 ppt",
+  "15 ppt",
+  "20 ppt",
+  "Control",
+  "Procedural control"
+)
+
+# Generate labels matching the comparison order
+comparison_pairs <- combn(treatments, 2)
+
+rownames(post_contrasts) <- apply(
+  comparison_pairs,
+  2,
+  function(x) paste(x[2], "-", x[1])
 )
 ```
 
-Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and both the 5 ppt (estimate = -1.593, 95% CI \[-2.404, -0.782\], p \< 0.0001) and 10 ppt treatments (estimate = -0.894, 95% CI \[-1.141, -0.647\], p \< 0.0001). No significant differences in slopes were detected between the control and the 15 ppt, 20 ppt, or procedural control treatments.
-
-Recoveery
+Compare the post-recovery slopes
 
 ```{r}
-# Compare each treatment against the control
-dunnett_slopes_rec <- contrast(
-  rec_slopes,
-  method = "trt.vs.ctrl",
-  ref = "Control",
-  adjust = "dunnett"
+post_pairs <- glht(
+  m5,
+  linfct = post_contrasts
 )
 
-# View results
-summary(dunnett_slopes_rec)
 summary(
-  dunnett_slopes_rec,
-  infer = c(TRUE, TRUE),
-  adjust = "dunnett"
+  post_pairs,
+  test = adjusted("single-step")
 )
+
+
 ```
 
-Pairwise comparisons using Dunnett-adjusted contrasts indicated that slopes differed significantly between the control and the 10 ppt treatments (estimate = -0.407, 95% CI \[-0.789, -0.025\], p \< 0.05). No significant differences in slopes were detected between the control and the 5 ppt, 15 ppt, 20 ppt, or procedural control treatments.
+### Differences between treatment slopes
+
+|     |
+|-----|
+
+| Comparison | Difference in slopes | Adjusted p-value | Significant? |
+|----|----|----|----|
+| 10 vs 15 ppt | +0.482 | \<0.001 | **Yes** |
+| 10 vs 20 ppt | +0.573 | \<0.001 | **Yes** |
+| 10 ppt vs Control | +0.599 | \<0.001 | **Yes** |
+| 10 ppt vs Procedural control | +0.616 | \<0.001 | **Yes** |
+| 15 vs 20 ppt | +0.092 | 0.492 | No |
+| 15 ppt vs Control | +0.117 | 0.277 | No |
+| 15 ppt vs Procedural control | +0.135 | 0.093 | No |
+| 20 ppt vs Control | +0.026 | 0.986 | No |
+| 20 ppt vs Procedural control | +0.043 | 0.857 | No |
+| Control vs Procedural control | +0.017 | 0.996 | No |
+
+10 ppt is the only treatment whose post-recovery slope differs significantly from the other treatments.
+
+During the post-recovery period, the 10 ppt treatment exhibited a significantly more positive temporal slope than the 15 ppt, 20 ppt, experimental control and procedural control treatments (all single-step adjusted p \< 0.001). No significant differences were detected among the remaining treatments (all adjusted p \> 0.05). The 5 ppt treatment was excluded from post-recovery slope comparisons because all observed counts during this period were zero, preventing reliable estimation of a separate slope.
 
 ------------------------------------------------------------------------
 
